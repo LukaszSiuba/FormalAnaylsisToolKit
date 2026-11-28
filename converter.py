@@ -238,7 +238,7 @@ def display_final_grammar(start_variable, rules):
 
 if __name__ == "__main__":
     #Example usage
-    file_path = "cfg/cfg1.txt" #Update path to cfg ensure input file is .txt wit the format in cfg1.txt
+    file_path = "cfg/cfg3.txt" #Update path to cfg ensure input file is .txt wit the format in cfg1.txt
     start_variable, rules = read_grammar(file_path)
     display_grammar(start_variable, rules, "Initial Grammar")
     start_variable, rules = new_start_variable(start_variable, rules)

@@ -1,0 +1,2 @@
+A->aSb|bY|Ya
+Y->bY|aY|e
