@@ -1,9 +1,29 @@
 # FormalAnaylsisToolKit
 ICSI-409 Final Team Project
+Group 1: Lukasz Siuba, Jason Mauro, Samuel Nava, Jacob Brewer
 
-## CFG to CNF
-Conditions we need to satisfy:
-Where A,B,C are non-terminals, a is a terminal and BC may not be the start variable(axiom)
-A -> BC 
-A -> a (terminal)
-S -> empty string, S is the start variable
+## Instructions for running the script and expected input format
+    To run the script, use the following command:
+    python converter.py <input_file>
+
+    The input file should contain the context-free grammar in the following format:
+    - Each line represents a production rule.
+    - The left-hand side of the rule is a single non-terminal.
+    - The right-hand side of the rule is a list of terminals and non-terminals separated by '|'.
+    - Epsilon productions are represented by 'epsilon'.
+
+    There are four example input files provided, that showcase the expected grammar input format
+
+
+### Project Structure
+```
+FormalAnaylsisToolKit/
+|- converter.py          # Main script for converting CFG to CNF
+|- cfg1.txt              # CFG with epsilon and unit productions 
+|- cfg2.txt              # CFG with useless variables
+|- cfg3.txt              # CFG with epsilon, unit productions, and useless variables
+|- cfg4.txt              # CFG with unit productions
+|- README.md             
+```
+
+

@@ -2,8 +2,6 @@
 import sys
 import re
 
-import heapq
-
 '''
 ICSI409-Formal Methods and Models (5572)
 Context-Free Grammar (CFG) to Chomsky Normal Form (CNF) Converter
