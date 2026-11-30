@@ -5,7 +5,23 @@ import re
 import heapq
 
 '''
+ICSI409-Formal Methods and Models (5572)
+Context-Free Grammar (CFG) to Chomsky Normal Form (CNF) Converter
 
+This script reads a context-free grammar (CFG) from a file and transforms it into Chomsky Normal Form (CNF). The transformation process involves several steps, including:
+1. Introducing a new start variable if the original start variable appears on the right-hand side of any production.
+2. Removing epsilon productions.
+3. Eliminating unit productions (productions of the form A -> B).
+4. Removing useless variables (variables that do not contribute to generating terminal strings).
+5. Replacing terminals in productions of length greater than one with new variables.
+6. Breaking down productions with more than two variables into binary productions.
+7. Displaying the final grammar in CNF format.
+
+Group 1:
+Lukasz Siuba,
+Jason Mauro,
+Samuel Nava,
+Jacob Brewer
 '''
 class Grammar:
     def __init__(self, filepath):
