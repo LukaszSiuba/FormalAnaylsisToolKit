@@ -6,6 +6,9 @@ Group 1: Lukasz Siuba, Jason Mauro, Samuel Nava, Jacob Brewer
     To run the script, use the following command:
     python converter.py <input_file>
 
+    The following is an example for cfg1.txt:
+    python converter.py cfg1.txt
+
     The input file should contain the context-free grammar in the following format:
     - Each line represents a production rule.
     - The left-hand side of the rule is a single non-terminal.
