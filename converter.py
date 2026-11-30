@@ -211,31 +211,46 @@ class Grammar:
     Symbol useless if does not appear on the rhs of production and it does not take part in the derivation of any any string of terminals.
     '''
     def remove_useless(self):
+        generating = set(self.alphabet)
+
+        # Find variables that can derive a string of terminals until no new ones are found
         while True:
-            #Loop through each variable 
-            for lhs in list(self.rules.keys()):
-                #Check if the variable is going to be used, i.e. start or rhs of any production.
-                is_used = False
-                #If the variable is the start variable, it is not useless so mark it as used.
-                if lhs == self.start_variable:
-                    is_used = True
-                else:
-                    #Loop through each production in the grammar and check if the variable appears on the right hand side of any production.
-                    for rhs_list in self.rules.values():
-                        for rhs in rhs_list:
-                            if lhs in rhs:
-                                is_used = True
-                                break
-                        #If the variable is used, break the loop.
-                        if is_used:
-                            break
-                #If the variable is not used, remove it from the grammar.
-                if not is_used:
-                    del self.rules[lhs]
-                    break #break the loop to restart the process as the rules have changed.
-            #If no variables were removed in the last iteration, we can break the loop.
-            else:
+            new_generating = set()
+            for lhs, rhs_list in self.rules.items():
+                for rhs in rhs_list:
+                    if all(symbol in generating for symbol in rhs):
+                        new_generating.add(lhs)
+                        break
+
+            # If nothing new, we stop
+            if not new_generating - generating:
                 break
+            generating.update(new_generating)
+
+        # If the language is empty, the start should have no productions
+        if self.start_variable not in generating:
+            self.rules = {self.start_variable: []}
+            return
+
+        # Use dfs to walk and find all reachable symbols
+        updated_rules = {}
+        visited = {self.start_variable}
+        pending = [self.start_variable]
+
+        while pending:
+            lhs = pending.pop()
+            updated_rules[lhs] = []
+            for rhs in self.rules[lhs]:
+                # Skip if a symbol blocks it from generating a terminal string
+                if all(symbol in generating for symbol in rhs):
+                    updated_rules[lhs].append(rhs)
+                    for symbol in rhs:
+                        # Visit new variables 
+                        if symbol in self.rules and symbol not in visited:
+                            visited.add(symbol)
+                            pending.append(symbol)
+
+        self.rules = updated_rules
 
     #Step 6. Replace terminals that occur in productions of length greater than one.
     def replace_terminals(self):
