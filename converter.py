@@ -1,4 +1,5 @@
 #CFG to CNF converter
+import sys
 
 '''
 Need to represent the grammar G = (V, Sigma, R, S)
@@ -48,6 +49,9 @@ def read_grammar(file_path):
         rules = {}
         for line in file:
             line = line.strip() #Strip whitespace. 
+            # Skip if line is just whitespace
+            if not line:
+                contine
             #Get the lhs and rhs of the rule i.e. lhs -> rhs
             lhs, rhs = line.split('->')
             #This only applies to if we have like A -> aB
@@ -61,6 +65,7 @@ def read_grammar(file_path):
                 rule = [] if production == 'epsilon' else list(production)
                 rules = var_rules(rules, lhs, rule) #Add the production to the list of rules for that variable.
     return start_variable, rules
+
 #Displays the grammar in G =(V, Sigma, R, S) format
 def display_grammar(start_variable, rules, transformation_step):
     print(f"\n----{transformation_step}----")
@@ -179,6 +184,7 @@ def remove_useless(start_variable, rules):
         else:
             break
     return start_variable, rules
+
 #Step 6. Replace terminals that occur in productions of length greater than one.
 def replace_terminals(start_variable, rules):
     for _, rhs_list in list(rules.items()):
@@ -192,6 +198,7 @@ def replace_terminals(start_variable, rules):
                         #Replace the terminal in the production with the new variable.
                         rhs[j] = new_variable
     return start_variable, rules
+
 #Step 7. Break productions with more than two variables into binary productions
 def break_productions(start_variable, rules):
     for lhs, rhs_list in list(rules.items()):
@@ -233,13 +240,8 @@ def display_final_grammar(start_variable, rules):
         print("\nInvalid CNF.")
 
 
-
-
-
-if __name__ == "__main__":
-    #Example usage
-    file_path = "cfg/cfg3.txt" #Update path to cfg ensure input file is .txt wit the format in cfg1.txt
-    start_variable, rules = read_grammar(file_path)
+def transform(filepath):
+    start_variable, rules = read_grammar(filepath)
     display_grammar(start_variable, rules, "Initial Grammar")
     start_variable, rules = new_start_variable(start_variable, rules)
     display_grammar(start_variable, rules, "Grammar after introducing a new start variable")
@@ -262,4 +264,9 @@ if __name__ == "__main__":
 
 
 
+if __name__ == "__main__":
+    filepath = sys.argv[1]
+    if not filepath:
+        print("Please provide the filepath to the cfg definition")
+    transform(filepath)
 
