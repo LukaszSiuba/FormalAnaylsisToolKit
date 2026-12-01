@@ -2,29 +2,30 @@
 ICSI-409 Final Team Project
 Group 1: Lukasz Siuba, Jason Mauro, Samuel Nava, Jacob Brewer
 
-## Instructions for running the script and expected input format
-    To run the script, use the following command:
-    python converter.py <input_file>
+## Run the converter
 
-    The following is an example for cfg1.txt:
-    python converter.py cfg1.txt
+Run this command from the project directory. Replace `cfg1.txt` with the path to your grammar file.
 
-    The input file should contain the context-free grammar in the following format:
-    - Each line represents a production rule.
-    - The left-hand side of the rule is a single non-terminal.
-    - The right-hand side of the rule is a list of terminals and non-terminals separated by '|'.
-    - Epsilon productions are represented by 'epsilon'.
+```sh
+python3 converter.py cfg1.txt
+```
 
-    There are four example input files provided, that showcase the expected grammar input format
+## Grammar input format
 
+- Write one rule line per nonterminal in the form `A -> production | alternative`. Use `|` to put all alternatives for that nonterminal on the same line.
+- The left-hand side of the first rule is the start symbol. The parser skips blank lines, and the file must contain at least one rule.
+- Use uppercase letters `A` through `Z` for nonterminals. Every nonterminal on a right-hand side needs a rule line somewhere in the file.
+- Use lowercase letters `a` through `z` and digits `0` through `9` for terminals. Write symbols next to each other within an alternative, as in `0A1`. Spaces around `->` and `|` are allowed.
+- Write `epsilon` as a complete alternative for the empty string. Every alternative must contain symbols or `epsilon`.
 
-### Project Structure
+## Project structure
+
 ```
 FormalAnaylsisToolKit/
 |- converter.py          # Main script for converting CFG to CNF
 |- cfg1.txt              # CFG with epsilon and unit productions 
-|- cfg2.txt              # CFG with useless variables
-|- cfg3.txt              # CFG with epsilon, unit productions, and useless variables
+|- cfg2.txt              # CFG with a recursive start and epsilon productions
+|- cfg3.txt              # CFG with a recursive start, epsilon, and unit productions
 |- cfg4.txt              # CFG with unit productions
 |- README.md             
 ```

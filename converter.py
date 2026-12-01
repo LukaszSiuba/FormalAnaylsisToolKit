@@ -30,7 +30,6 @@ class Grammar:
         with open(filepath, 'r') as file:
             rules = dict()
             start_variable = ""
-            variables = set()
             alphabet = re.compile(r"[a-z0-9]")
             variable_pattern = re.compile(r"[A-Z]")
 
@@ -38,74 +37,64 @@ class Grammar:
 
             rule_lines = []
 
-            for line in file:
+            for line_number, line in enumerate(file, start=1):
                 line = line.strip()
                 if not line:
                     continue
+
+                location = f"Line {line_number} :"
                 # split the production rule
+                if line.count('->') != 1:
+                    sys.exit(f"{location} Expected exactly one '->' in the rule.")
                 lhs, rhs = line.split('->')
                 lhs = lhs.strip()
                 rhs = rhs.strip()
 
                 if not lhs:
-                    print("Missing Variable on the left hand side of a production rule:")
-                    print(line)
-                    sys.exit(1)
+                    sys.exit(f"{location} Missing nonterminal before '->'.")
                 if not rhs:
-                    print("Missing production on the left hand side of a production rule:")
-                    print(line)
-                    sys.exit(1)
+                    sys.exit(f"{location} Missing production after '->'. Use 'epsilon' for the empty string.")
 
                 if not start_variable:
                     start_variable = lhs
 
                 if lhs in seen_variables:
-                    print("Production rule for symbol lhs has already been defined")
-                    print(line)
-                    sys.exit(1)
+                    sys.exit(f"{location} Nonterminal '{lhs}' already has a rule defined.")
 
                 if not variable_pattern.fullmatch(lhs):
-                    print("Non-terminals/Variables must only be 1 character long and A-Z")
-                    print(line)
-                    sys.exit(1)
+                    sys.exit(f"{location} The left-hand side must be one uppercase letter from A to Z.")
 
                 # Add variable to seen
                 seen_variables.add(lhs)
 
                 # Add the line to the rules
-                rule_lines.append((lhs, rhs))
+                rule_lines.append((line_number, lhs, rhs))
+
+            if not rule_lines:
+                sys.exit(f"{filepath}: No production rules found.")
 
             seen_terminals = set()
 
             # validate each production rule in the grammar
-            for lhs, rhs in rule_lines:
+            for line_number, lhs, rhs in rule_lines:
+                location = f"Line {line_number} :"
                 productions = []
 
                 # Add each production split by '|'
                 for production in rhs.split('|'):
                     production = production.strip() #Strip whitespace from the production.
                     if not production:
-                        print("Terminal or Variable is required for right hand side rule")
-                        print(line)
-                        sys.exit(1)
+                        sys.exit(f"{location} Empty alternative. Use 'epsilon' for the empty string.")
                     if production == "epsilon":
                         rule = ()
                     else:
-                        valid = True
                         for c in production:
-                            if alphabet.search(c):
+                            if alphabet.fullmatch(c):
                                 seen_terminals.add(c)
-                                continue
-                            elif variable_pattern.fullmatch(c):
-                                if c not in seen_variables:
-                                    valid = False
-                                    print(f"Invalid variable production rule: {c}")
-                            else:
-                                valid = False
-                                print(f"Symbol '{c}' is not part of the alphabet or a valid symbol")
-
-                        if not valid:
-                            sys.exit(1)
+                            elif not variable_pattern.fullmatch(c):
+                                sys.exit(f"{location} Invalid symbol '{c}' in the rule for {lhs}.")
+                            elif c not in seen_variables:
+                                sys.exit(f"{location} Undefined nonterminal '{c}' in the rule for {lhs}.")
                         rule = tuple(production)
 
                     if rule not in productions:
@@ -391,8 +380,7 @@ def transform(filepath):
 
 
 if __name__ == "__main__":
-    filepath = sys.argv[1]
-    if not filepath:
-        print("Please provide the filepath to the cfg definition")
-    transform(filepath)
+    if len(sys.argv) < 2 or not sys.argv[1]:
+        sys.exit("Usage: python3 converter.py <input_file>")
+    transform(sys.argv[1])
 
