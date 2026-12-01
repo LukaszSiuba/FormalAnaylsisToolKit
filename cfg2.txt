@@ -1,2 +1,2 @@
-A->aSb|bY|Ya
-Y->bY|aY|e
+S->aSb|bY|Ya
+Y->bY|aY|epsilon
